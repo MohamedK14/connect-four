@@ -1,0 +1,114 @@
+html {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: Arial, sans-serif;
+}
+
+/* container */
+.game-container {
+    text-align: center;
+    color: #ffffff;
+}
+
+/* title */
+h1 {
+    font-size: 30px;
+    margin: 8px 0;
+    letter-spacing: 1px;
+}
+
+/* status + winner text */
+.status,
+.winner {
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+/* GAME BOARD */
+#board {
+    display: grid;
+    grid-template-columns: repeat(5, 70px);
+    grid-template-rows: repeat(6, 70px);
+    gap: 8px;
+    background: #0d3b66;
+    padding: 12px;
+    border-radius: 18px;
+    margin: 12px auto;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.35);
+}
+
+/* cells */
+.cell {
+    width: 70px;
+    height: 70px;
+    background: #ffffff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cell:hover {
+    transform: scale(1.06);
+}
+
+/* PLAYER COLORS (more distinct) */
+.player1 {
+    background: radial-gradient(circle at 30% 30%, #fff176, #fbc02d);
+}
+
+.player2 {
+    background: radial-gradient(circle at 30% 30%, #ff5252, #c62828);
+}
+
+/* BUTTON */
+button {
+    margin-top: 6px;
+    padding: 8px 18px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #ff4d4d;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff2a2a;
+    transform: translateY(-1px);
+}
+
+/* WIN ANIMATION */
+@keyframes winPulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.28); }
+    100% { transform: scale(1); }
+}
+
+.win {
+    animation: winPulse 0.45s ease-in-out 3;
+    box-shadow: 0 0 18px rgba(255,255,255,0.95);
+}
+
+.status {
+    font-size: 18px;
+    margin: 5px 0;
+    color: #ffffff;       /* keep white for normal turns */
+}
+
+.winner {
+    font-size: 20px;      /* slightly bigger */
+    margin: 10px 0;
+    color: #ffea00;       /* bright yellow for winner */
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255,234,0,0.8);
+}
